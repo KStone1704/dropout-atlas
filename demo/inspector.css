@@ -1,0 +1,200 @@
+/* Source inspector and image controls. Keep the primary measurements in view. */
+#flags{flex:none}
+#flags #visits{flex:none}
+#flags .ix-summary{white-space:normal;text-align:left;line-height:1.45;color:var(--muted);font-weight:450}
+#flags .ix-summary.warn{color:var(--rose)}
+#flags .ix-summary:hover{text-decoration:underline dotted;text-underline-offset:3px}
+#inspect .ix-key,.ix-model .ix-key,.ix-fitnote,.ix-meta{font-size:12px;font-variant-numeric:tabular-nums}
+.ix-key,.ix-actions{display:flex;align-items:center;justify-content:space-between;gap:3px 8px;flex-wrap:wrap}
+.ix-key{font-variant-numeric:tabular-nums;color:var(--text)}
+.ix-key>span{white-space:nowrap}
+.ix-key button{font-size:12px;padding:1px 0}
+.ix-gold{color:var(--gold)}
+.ix-weak{color:#c5d5e8}
+.ix-purple{color:var(--purple)}
+.ix-fitnote,.ix-meta{color:#b5c5d9;line-height:1.5}
+.ix-meta{font-size:13px}
+.ix-fitnote [data-tip],.ix-values [data-tip],.ix-flux [data-tip],#title [data-tip],#inspect th [data-tip]{cursor:help}
+.ix-actions>button:first-child{padding-left:0}
+.ix-actions>button:last-child{padding-right:0}
+#inspect:has(.ix-values,.ix-flux,.ix-no-fit)>.overflow,#inspect .ix-flux{flex:none;min-width:0}
+#inspect:has(.ix-values,.ix-flux,.ix-no-fit) :is(td,th){padding-block:clamp(4px,.72vh,8px)}
+#inspect .chart:has(#sedPlot,#pdfPlot){cursor:default;min-height:144px}
+#inspect :is(#sedPlot,#pdfPlot),#piece{cursor:default;touch-action:auto}
+.ix-no-fit{font-size:13px;line-height:1.5}
+.ix-values{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+.ix-values>span{display:grid;gap:2px}
+.ix-values>span:first-child{color:var(--text)}
+.ix-values>span:nth-child(2){color:var(--aqua)}
+.ix-values b{font-size:clamp(17px,1.55vw,22px);font-weight:550;line-height:1.14}
+.ix-values small{color:#b4c6d9}
+.ix-shade{display:inline-flex;align-items:center;gap:6px;color:#bad9da}
+.ix-shade:before{content:"";display:inline-block;width:10px;height:10px;background:#60e4cf26;border:1px solid #60e4cf88;border-radius:2px}
+.ix-dialog,.ix-block,.ix-defs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+.ix-dialog{font-size:14px;line-height:1.52}
+.ix-dialog p,.ix-dialog dd{color:#d1dfed}
+.ix-dialog p.small,.ix-dialog p.as-caption,.ix-dialog p.ix-meta{color:#b5c5d9}
+.ix-dialog p.warn{color:var(--rose)}
+.ix-dialog .ix-meta{font-variant-numeric:tabular-nums}
+.ix-dialog :is(th,td){padding-block:6px}
+.ix-dialog .exampleList{gap:8px}
+.ix-dialog .exampleList button{white-space:normal;text-align:left;justify-content:flex-start;gap:2px;padding:9px 12px;line-height:1.4}
+.ix-dialog .exampleList button:hover{border-color:var(--aqua)}
+.ix-id{color:var(--aqua);font:11px var(--mono);margin-bottom:2px}
+.ix-dialog .exampleList strong{font-weight:600}
+.ix-dialog .exampleList .small{font-weight:400}
+.ix-expand,.ix-visits>details{padding:9px 12px;background:var(--deep);border-radius:7px;font-size:13px;margin:0;min-width:0}
+.ix-expand>summary,.ix-visits>details>summary{margin:0;color:var(--aqua);font-weight:500}
+.ix-dialog details>*:last-child,.ix-dialog details>summary{margin-bottom:0}
+.ix-dialog details[open]>summary{margin-bottom:9px}
+.ix-dialog .ix-defs>div{display:grid;grid-template-columns:minmax(110px,30%) minmax(0,1fr);gap:10px}
+.ix-dialog .ix-defs dt{color:var(--gold)}
+.ix-dialog .ix-defs dd{margin:0}
+.ix-piece{height:208px}
+.ix-model .field{display:flex;align-items:center;gap:14px}
+.ix-model .field>span{white-space:nowrap;margin:0}
+.ix-model select{flex:1}
+.ix-model .ix-meta:empty{display:none}
+.ix-thresholds .rule{min-height:42px}
+.ix-thresholds .primary{justify-self:end}
+#sky #inspect .rules .line{flex-wrap:wrap;gap:4px}
+#sky .find{min-width:0}
+#title{gap:6px}
+#sky .subnav button{white-space:normal}
+@media(max-height:775px){
+ #inspect:has(.ix-values,.ix-flux,.ix-no-fit) :is(td,th){padding-block:4px}
+ #inspect .chart:has(#sedPlot,#pdfPlot){min-height:124px}
+ .ix-values b{font-size:17px}
+}
+@media(max-width:1180px){
+ #title{font-size:18px}
+ #sky .find>button#examples{padding-inline:6px}
+ #inspect :is(.ix-key,.ix-fitnote){font-size:11.7px}
+}
+@media(max-width:900px){
+ #inspect .chart:has(#sedPlot,#pdfPlot){min-height:210px}
+ .inspector:has(.ix-values,.ix-flux,.ix-no-fit){min-height:0}
+ #flags .ix-summary{padding:5px 0}
+}
+@media(max-width:580px){
+ #sky .inspector{padding-inline:11px}
+ #sky .find{min-height:auto;row-gap:5px;padding:8px 0 4px}
+ #title{font-size:17px}
+ #sky #search{min-width:64px}
+ #sky #search input{width:55px}
+ #sky .find>button#examples{padding-inline:4px}
+ #flags{gap:3px}
+ #flags button{font-size:11px}
+ .ix-values small,.ix-key>span,#inspect:has(.ix-flux,.ix-values,.ix-no-fit) :is(th,td),.ix-dialog :is(th,td){font-size:11.5px}
+ #inspect:has(.ix-flux,.ix-values,.ix-no-fit) :is(th,td),.ix-dialog :is(th,td){padding-inline:2px}
+ .ix-dialog table{width:100%}
+ .ix-dialog th{white-space:normal;vertical-align:bottom}
+ .ix-dialog td:first-child{white-space:normal}
+ .ix-dialog details{padding-inline:7px}
+ .ix-dialog,.ix-defs{font-size:13px}
+ .ix-dialog .ix-defs>div{grid-template-columns:1fr;gap:3px}
+ .ix-dialog .exampleList button{padding:8px}
+ .ix-model .field{display:block}
+ .ix-model select{margin-top:6px}
+ .ix-piece{height:176px}
+}
+@media(max-width:410px){
+ #sky .find{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto}
+ #sky .find #title{grid-column:1 / -1}
+ #sky #search input{width:100%}
+ #sky #search button{width:24px}
+ #sky .find>button#examples{padding-inline:8px}
+ #sky .find{column-gap:8px}
+ #inspect .ix-actions button{font-size:11.5px}
+ .ix-values small,.ix-key>span{font-size:11px}
+ .ix-dialog .exampleList{grid-template-columns:1fr}
+ .ix-dialog :is(th,td){font-size:11px;padding-inline:2px}
+ .ix-dialog .as-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Map layers, cutouts, visit evidence. */
+#map .as-options{max-height:calc(100% - 48px);overflow:auto;line-height:1.5}
+#map .as-options .optrow{gap:5px 13px}
+#map .as-options label{cursor:pointer}
+#map .as-options input[type=checkbox]{margin:0 3px 0 0}
+#map .as-options input[type=range]{width:80px}
+#map .as-options output{font-variant-numeric:tabular-nums;color:var(--aqua);min-width:32px;text-align:right}
+#map .as-options button{font-size:12px;padding:4px 9px}
+#map .as-how{margin:5px 0 0}
+#map .as-how summary,#map .as-how p{margin:4px 0}
+#map .as-selected{display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px}
+#map .as-stamp-label{display:flex;align-items:baseline;justify-content:space-between;gap:2px 7px;color:#b7c9de;font-size:11.5px;flex-wrap:wrap}
+#map .as-stamps{min-height:0;grid-template-rows:minmax(0,1fr)}
+#map .as-stamps button{min-height:0}
+#map .as-stamps span{bottom:3px;left:3px;padding:2px 4px}
+.ix-visits .as-note{font-size:14px}
+.ix-visits .as-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ix-visits .as-checks span{display:grid;background:#18283b;padding:10px 13px;border-radius:8px;gap:3px;align-content:start}
+.ix-visits .as-checks b{font-size:18px}
+.ix-visits .as-checks small{line-height:1.35}
+.ix-visits .as-case{border-left:2px solid var(--gold);padding-left:12px;font-size:13px}
+.ix-visits .as-neighbor{font-size:13px}
+.ix-visits .as-neighbor button{padding:0 4px}
+.ix-visits .as-pairs figcaption{font-size:12px}
+.ix-visits .as-pairs h4{margin:0}
+.ix-visits .as-table{max-width:100%}
+.ix-visits .as-table :is(th,td){font-size:12px}
+.ix-visits .as-table thead th{vertical-align:bottom;white-space:normal}
+@media(min-width:901px) and (max-width:1180px){
+ #map .as-toolbar{gap:4px;padding-inline:6px}
+ #map .as-stamp-label{font-size:11px}
+}
+@media(max-width:580px){
+ #map .as-view .as-toolbar{justify-content:space-evenly}
+ #map .as-options .optrow:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 6px}
+ #map .as-options .optrow:nth-child(2) label:has(input[type=range]){width:100%;display:grid;grid-template-columns:72px 1fr 36px}
+ #map .as-options input[type=range]{width:100%}
+ #map .as-stamps{grid-template-rows:repeat(2,minmax(0,1fr))}
+ #map .as-stamp-label{font-size:11px;justify-content:center}
+ #map .as-stamp-label>span:first-child{font-size:11px}
+ #map .as-stamps span{font-size:10px}
+ .ix-visits .as-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ix-visits .as-checks span{padding:8px}
+ .ix-visits .as-checks b{font-size:15px}
+ .ix-visits .as-table :is(th,td){padding-inline:2px;font-size:11px}
+ .ix-visits .as-table td{white-space:normal}
+ .ix-visits .as-pair{white-space:nowrap}
+}
+
+#sky #why{flex:none}
+@media(max-width:410px){
+ #sky #why{font-size:11px;padding-inline:0}
+ #sky #colorVote{font-size:11.5px}
+}
+
+#map .as-rgb{display:flex;gap:14px;font-size:12px}
+.as-rgb span{color:#91bcff}
+.as-rgb span:nth-child(2){color:#83e3ac}
+.as-rgb span:last-child{color:#ffaaa1}
+.as-rgb b{font-weight:500}
+#margin{display:flex;justify-content:space-between;gap:2px 8px;flex-wrap:wrap;cursor:help}
+#margin b{font-weight:500;color:var(--purple)}
+#margin strong{font-weight:600}
+#sky #toPR{padding:5px 10px;color:#062326}
+#sky .ix-actions{gap:3px 5px}
+.ix-compare,.ix-compare label{display:flex;align-items:center;gap:7px}
+.ix-compare{justify-content:space-between;color:var(--muted);font-size:13px;min-height:22px}
+.ix-compare label{color:var(--gold);font-weight:550}
+.ix-compare input{width:16px;height:16px;margin:0;accent-color:var(--gold)}
+@media(min-width:1350px){
+ #map .as-stamp-label,#map .as-rgb,#inspect .ix-key,.ix-fitnote{font-size:13px}
+ .ix-compare{font-size:14px}
+}
+@media(min-width:1650px) and (min-height:920px){
+ #map .as-stamp-label,#map .as-rgb,#inspect .ix-key,.ix-fitnote,.ix-compare{font-size:15px}
+ #map .as-stamps span{font-size:14px}
+}
+@media(max-width:1180px){
+ #map .as-rgb{gap:7px;font-size:11px}
+}
+@media(max-width:580px){
+ #map .as-stamp-label .as-rgb{display:flex;gap:7px;font-size:10.5px}
+ .ix-compare{flex-wrap:wrap;font-size:12px}
+ #sky #toPR{padding-inline:5px}
+}
+.ix-compare span[data-tip]{cursor:help}
+@media(max-width:1190px){.ix-compare span[data-tip]{font-size:11.5px}}
