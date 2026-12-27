@@ -1,0 +1,115 @@
+/* Local help uses the current field, filter triplet and active configuration. */
+#bar{gap:clamp(10px,1.18vw,28px);justify-content:space-between}
+#bar .field{flex:0 0 auto}
+#bar .field:has(select){flex:1 0 auto;max-width:252px}
+#bar .field:has(#prior){max-width:139px}
+#bar .field:has(#method),#bar .field:has(#rule),#bar .field:has(#ref){max-width:202px}
+#bar .fieldGuide{display:block;margin:0 0 4px;padding:0;font:600 10px/1.4 var(--sans);letter-spacing:1px;text-transform:uppercase;color:#aebfd1;border:0;border-radius:0;background:none;cursor:help}
+#bar .fieldGuide:hover,#bar .fieldGuide:focus-visible{color:var(--aqua);text-decoration:underline dotted;text-underline-offset:3px}
+#bar .redshiftRange{font:inherit;text-transform:none;letter-spacing:0;color:inherit;margin:0;cursor:help}
+#bar .field:has(#name){max-width:265px}
+#bar select{font-size:13px}
+#shortHelp{position:fixed;z-index:99;pointer-events:none;background:#1c3045;box-shadow:0 5px 18px #03091280;color:#eff7ff;border:1px solid #47637d;border-radius:8px;font-size:13px;line-height:1.45;padding:10px 13px;width:max-content;max-width:min(320px,94vw);text-transform:none}
+#guide{font-weight:540;font-size:13px;padding:4px 7px}
+.guideIntro{color:var(--muted);margin-bottom:1px}.guideIntro b{color:var(--aqua)}
+.guideTopics>details{border-top:1px solid var(--border);margin:0}
+.guideTopics>details>summary{padding:10px 0;color:var(--text);font-size:15px;font-weight:550;margin:0}
+.guideTopics>details[open]>summary,.guideTopics>details>summary:hover{color:var(--aqua)}
+.guideTopics>details>div{margin:0 0 18px;display:grid;gap:12px;color:#cfdaea}
+.guideTopics details details{padding:8px 12px;border-radius:7px;background:#0c1623;margin:0;font-size:13px}
+.guideTopics details details summary{margin:0}
+.guideTopics details details p:last-child{margin-bottom:2px}
+.guideCaution{padding-left:12px;border-left:2px solid var(--gold);color:#f3d7ad}
+.methods32{display:grid;gap:8px}
+.methods32>div{display:grid;gap:14px;grid-template-columns:minmax(148px,32%) 1fr;padding:7px 0;border-top:1px solid var(--border);line-height:1.42;font-size:13px}
+.guideFormula{background:var(--deep);padding:9px 13px;font:13px/1.65 var(--mono);border-radius:7px}
+#inside{grid-template-columns:minmax(0,1fr)}
+#inside .line{flex-wrap:wrap}
+#inside details>summary{cursor:pointer}
+.rule{grid-template-columns:114px minmax(36px,1fr) 60px;gap:10px}
+.rule label{cursor:help;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#xy{display:flex;flex-wrap:wrap;column-gap:13px;line-height:1.35;cursor:help}
+#xy span,#hover{white-space:nowrap}
+#hover{min-width:74px;text-align:right}
+#weightNote{font-size:12px;color:var(--muted);order:1;margin:-2px 0 2px}
+#inspect .rules .line{order:2}
+#inspect .rule:has([data-range=tau]){margin-top:3px;border-top:1px solid var(--border);padding-top:4px}
+@media(max-width:1270px){
+ #bar{gap:10px}#bar .fieldGuide{font-size:10px;letter-spacing:.63px}
+ #bar .seg button{padding-inline:7px}#bar select{font-size:12.5px}
+}
+@media(max-width:1149px){
+ #bar{gap:7px}#bar .fieldGuide{font-size:9.5px;letter-spacing:.45px}
+ #bar .seg button{font-size:12px;padding-inline:5px}#bar select{font-size:12px;padding-left:7px;padding-right:19px;background-position:right 6px center}
+ header{gap:22px}nav{gap:14px}.tools{gap:7px}.logo{font-size:24px}
+ #bar .field:has(#prior){flex-grow:0}
+}
+@media(min-width:901px) and (max-width:1050px){
+ #bar select{padding-left:5px}#bar .seg button{padding-inline:4px}
+ #bar .window{display:block}#bar .window .redshiftRange{font-size:11.5px}
+ header{gap:12px}.tools{gap:4px}nav{gap:9px}.tools a,#guide{font-size:12px}nav button{font-size:13px}
+ #bar .field:has(#quality) select{min-width:120px}
+}
+@media(min-width:901px) and (max-width:1000px){
+ #bar .fieldGuide{font-size:9px;letter-spacing:.1px}
+ #bar .field:has(#name) select{min-width:121px}
+ #bar select{font-size:11px}
+ #bar .field{font-size:11px}
+ #bar .seg button{font-size:11px;padding-inline:3px}
+}
+@media(max-width:900px){
+ #bar{gap:10px 14px;justify-content:flex-start}
+ #bar .fieldGuide{font-size:10px}
+ #bar .window{display:block}
+ .tools{margin-left:auto}
+}
+@media(max-width:570px){
+ header{justify-content:space-between;gap:3px 7px}
+ .tools{margin-left:0;flex:auto;justify-content:space-between}
+ .tools a{max-width:none;font-size:12px}
+ #guide{font-size:12px;padding-left:0}
+ #bar{gap:8px}
+ #bar .field:has(select){max-width:none}
+ #bar .field:has(#name){max-width:none}
+ #bar .seg button{padding-inline:5px}#bar .window .redshiftRange{font-size:11px}
+ #legend{justify-content:center}
+ .rule{gap:7px;grid-template-columns:108px 1fr 56px}
+ .rule label{font-size:12px}
+ #xy{font-size:11px;column-gap:8px}
+ #hover{font-size:11px}
+ .methods32>div{grid-template-columns:1fr;gap:5px}
+ #inside{padding:14px 14px}
+ #modal .dialoghead{padding:10px 14px}
+}
+@media(max-height:775px){
+ #inspect .rules:has([data-range=tau]) .rule{margin-block:0;min-height:26px}
+ #inspect .rules:has([data-range=tau]) input[type=number]{padding-block:3px}
+}
+
+#bar .fieldGuide{
+ text-decoration:underline dotted #69849e;
+ text-underline-offset:2px;
+ text-decoration-thickness:1px
+}
+@media(min-width:901px) and (max-height:689px){
+ :root{--head:46px;--bar:60px;--gap:9px;--stamp:85px}
+ main .desk{min-height:520px}
+ #sky .inspector{padding-bottom:6px}
+ #sky .subnav{height:33px;margin-bottom:5px}
+ #sky .find{min-height:41px}
+ #sky #inspect .chart{min-height:110px}
+ #sky #inspect .rule{min-height:25px;margin-block:0}
+ #sky #inspect .rule input[type=number]{padding-block:2px}
+ #sky #inspect:has(.ix-values,.ix-flux) :is(td,th){padding-block:2px}
+ #selection .panel.controls,#population .panel.controls{gap:4px;padding-block:8px}
+ #selection .panel.controls .prRules .rule{min-height:26px}
+ #selection .panel.controls .prRules .rule input[type=number]{padding-block:2px}
+ #selection .panel.controls .bottom,#selection .panel.controls #pointInfo{gap:3px}
+ #selection .panel.controls #contribution{padding:4px 0}
+ #selection .panel.controls #contribution .splitbar{margin-block:4px}
+ #selection .graph,#population .graph{gap:7px;padding-block:10px}
+ #selection .graph #prTable :is(td,th){padding-block:3px}
+ #population .panel.controls #metrics .readout{min-height:24px}
+ #population .panel.controls #metrics{padding-block:4px}
+ #population .panel.controls #pathWarning{line-height:1.33}
+}

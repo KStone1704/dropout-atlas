@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Dropout Atlas · Roman / WFI</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="analysis.css"><link rel="stylesheet" href="inspector.css">
+<script defer src="guide.js"></script><script defer src="inspector.js"></script><script defer src="sky.js"></script><script defer src="analysis.js"></script><script defer src="atlas.js"></script></head>
+<body>
+<header>
+  <div class="logo"><img src="icon.svg" width="34" height="34" alt="">Dropout Atlas <sup>3.2</sup></div>
+  <nav aria-label="Workspace"><button data-page="sky">Sky viewer</button><button data-page="selection">Selection</button><button data-page="population">Population</button></nav>
+  <div class="tools"><button id="guide" class="flat" aria-description="Select any underlined control label to explain that setting." data-tip="Select the underlined label above any control to see its definition and assumptions." aria-haspopup="dialog">Settings guide</button><a href="report.html" target="_blank" rel="noopener">Research report ↗</a><button id="reset" title="Restore this view’s starting configuration">↺ Reset</button><button id="more" title="Save or restore settings and inspect the sample" aria-label="Snapshots and selected observations">•••</button></div>
+</header>
+<div id="bar"></div>
+<main>
+<section id="sky" class="desk" hidden>
+  <div class="observatory"><div id="map"></div><div id="legend"></div></div>
+  <aside class="inspector">
+    <div class="find line">
+      <div id="title"></div>
+      <form id="search"><input aria-label="Find source ID" placeholder="Source ID" id="find" autocomplete="off" maxlength="24"><button aria-label="Search" title="Find by ID">↵</button></form>
+      <button data-jump="-1" aria-label="Previous source">‹</button><button data-jump="1" aria-label="Next source">›</button><button id="examples">Examples ⌄</button>
+    </div>
+    <div id="flags"></div>
+    <div class="subnav"><button data-tab="color">Color selection</button><button data-tab="photo">Photometry</button><button data-tab="fit">Redshift inference</button></div>
+    <div id="inspect"></div>
+  </aside>
+</section>
+<section class="desk" id="selection" hidden></section>
+<section class="desk" id="population" hidden></section>
+<div id="loading" role="status" hidden>Loading local measurements…</div>
+</main>
+<div id="notice" role="status" hidden></div>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialoghead line"><h2 id="dialogTitle"></h2><button aria-label="Close dialog">✕</button></div><div id="inside"></div></dialog>
+<noscript>Enable JavaScript and run python atlas.py to explore the data.</noscript>
+</body></html>
